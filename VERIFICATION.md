@@ -1,0 +1,3 @@
+# Booking notification update verification
+
+Python syntax compilation and TypeScript transpilation syntax checks are performed locally. Django dependencies and complete frontend dependencies are not installed in this environment; full integration, type checking, production build and browser testing are not verified. Run setup.cmd and verify.cmd on Windows. New regression test: Features.test_future_booking_staff_notifications_and_approval checks future request visibility, matching staff notification, unrelated staff isolation, approval notification, removal from pending list and duplicate approval rejection. Existing tab session storage is unchanged.

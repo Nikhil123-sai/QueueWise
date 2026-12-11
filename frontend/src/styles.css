@@ -1,0 +1,30 @@
+/* =====================================================
+   STAFF ACCOUNT DROPDOWN - VISIBILITY FIX
+   ===================================================== */
+
+header :is(div, nav):has(a[href*="profile"]):has(a[href*="booking"]) {
+  color: #0f172a !important;
+}
+
+header :is(div, nav):has(a[href*="profile"]):has(a[href*="booking"]) a,
+header :is(div, nav):has(a[href*="profile"]):has(a[href*="booking"]) button {
+  color: #334155 !important;
+  opacity: 1 !important;
+}
+
+header :is(div, nav):has(a[href*="profile"]):has(a[href*="booking"]) svg {
+  color: #64748b !important;
+  opacity: 1 !important;
+  stroke: currentColor !important;
+}
+
+header :is(div, nav):has(a[href*="profile"]):has(a[href*="booking"]) a:hover,
+header :is(div, nav):has(a[href*="profile"]):has(a[href*="booking"]) button:hover {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+}
+
+header :is(div, nav):has(a[href*="profile"]):has(a[href*="booking"]) a:hover svg,
+header :is(div, nav):has(a[href*="profile"]):has(a[href*="booking"]) button:hover svg {
+  color: #0f766e !important;
+}
