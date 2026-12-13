@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv/
+.local-key
+*.sqlite3*
+__pycache__/
+.env
+.env.local
+*.log
+.setup-complete
+private-backups/
