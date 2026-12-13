@@ -2,14 +2,10 @@ services:
   - type: web
     name: queuewise-api
     runtime: python
-    plan: starter
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt gunicorn whitenoise && python manage.py collectstatic --noinput
     startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4
-    disk:
-      name: queuewise-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.7
@@ -17,8 +13,6 @@ services:
         generateValue: true
       - key: DEBUG
         value: 'False'
-      - key: SQLITE_PATH
-        value: /var/data/db.sqlite3
       - key: CORS_ALLOWED_ORIGINS
         sync: false
   - type: web
