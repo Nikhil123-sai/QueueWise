@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import toast from 'react-hot-toast';
@@ -208,7 +208,7 @@ export function LoginPage() {
                   Appointment Lifecycle Guide
                 </p>
                 <p className="text-sm font-bold text-slate-900 dark:text-white">
-                  {activeStage.stepTitle} â€” {activeStage.summary}
+                  {activeStage.stepTitle} - {activeStage.summary}
                 </p>
               </div>
             </div>
@@ -217,7 +217,7 @@ export function LoginPage() {
               onClick={() => setStageIndex((prev) => (prev + 1) % QUEUE_STAGES.length)}
               className="qw-glass-btn-secondary px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0"
             >
-              Next Step â†’
+              Next Step 
             </button>
           </div>
 
@@ -398,7 +398,7 @@ export function LoginPage() {
                 to="/register"
                 className="qw-glass-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold text-indigo-700 dark:text-sky-200"
               >
-                Create Citizen or Staff Account â†’
+                Create Citizen or Staff Account 
               </Link>
             </div>
           </GlassTiltCard>
