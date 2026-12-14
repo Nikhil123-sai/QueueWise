@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import toast from 'react-hot-toast';
@@ -62,7 +62,6 @@ export function Navbar() {
   if(isAuthenticated && !onAuthRoute){
     navItems.splice(0,1);
     navItems.push({label:'My desk',to:'/desk',matchPath:'/desk'})
-    if(user?.is_superuser)navItems.push({label:'Admin',to:'/super',matchPath:'/super'})
     if(isStaffMember)navItems.push({label:'Operations',to:'/operations',matchPath:'/operations'})
   }
   const isActiveItem = (item: { label: string; to: string; matchPath: string | null }) => {
@@ -192,7 +191,7 @@ export function Navbar() {
                         {user.username}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        {user?.is_superuser ? 'Super administrator' : isStaffMember ? 'Staff Counter Officer' : 'Citizen Account'}
+                        {isStaffMember ? 'Staff Counter Officer' : 'Citizen Account'}
                       </p>
                     </div>
 
@@ -321,7 +320,7 @@ export function Navbar() {
                     >
                       <span>Profile ({user.username})</span>
                       <span className="text-xs text-slate-500">
-                        {user?.is_superuser ? 'Super administrator' : isStaffMember ? 'Staff' : 'Citizen'}
+                        {isStaffMember ? 'Staff' : 'Citizen'}
                       </span>
                     </Link>
                     <button

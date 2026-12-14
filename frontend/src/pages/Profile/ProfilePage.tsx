@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+﻿import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { FiBriefcase, FiLogOut, FiMail, FiShield, FiUser } from 'react-icons/fi';
@@ -34,7 +34,7 @@ export function ProfilePage() {
                 {user.username}
               </h1>
               <p className="text-sm text-teal-700 dark:text-teal-300 font-medium mt-0.5">
-                {user.is_superuser?'Super administrator':isStaffMember ? 'Staff Counter Officer · '+user.branch : user.staff_request?'Staff access · '+user.staff_request:'Registered Citizen'}
+                {isStaffMember ? 'Staff Counter Officer Â· '+user.branch : user.staff_request?'Staff access Â· '+user.staff_request:'Registered Citizen'}
               </p>
             </div>
           </div>
@@ -78,7 +78,7 @@ export function ProfilePage() {
                 <FiShield className="w-3.5 h-3.5" /> Account Role
               </dt>
               <dd className="mt-1 text-sm font-semibold text-slate-900 dark:text-white">
-                {user.is_superuser?'Super administrator':isStaffMember ? 'Counter officer' : 'Citizen'}
+                {isStaffMember ? 'Counter officer' : 'Citizen'}
               </dd>
             </div>
 
@@ -98,3 +98,4 @@ export function ProfilePage() {
     </div>
   );
 }
+

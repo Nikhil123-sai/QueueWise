@@ -1,7 +1,6 @@
-import React from 'react';
+﻿import React from 'react';
 const Desk=React.lazy(()=>import('./workspace/Desk'));
 const Operations=React.lazy(()=>import('./workspace/Operations'));
-const Super=React.lazy(()=>import('./workspace/Super'));
 import {
   BrowserRouter,
   Navigate,
@@ -71,7 +70,7 @@ function ThemeTransitionVeil() {
 function AnimatedRoutes() {
   const location = useLocation();
   const showFooter = shouldShowFooter(location.pathname);
-  const isStaffArea = ['/counter', '/operations', '/super'].some(
+  const isStaffArea = ['/counter', '/operations'].some(
     (path) => location.pathname === path || location.pathname.startsWith(`${path}/`),
   );
 
@@ -94,7 +93,6 @@ function AnimatedRoutes() {
           <Routes location={location} key={location.pathname}>
             <Route path="/desk" element={<ProtectedRoute><Desk/></ProtectedRoute>}/>
             <Route path="/operations" element={<ProtectedRoute requireStaff><Operations/></ProtectedRoute>}/>
-            <Route path="/super" element={<ProtectedRoute requireSuper><Super/></ProtectedRoute>}/>
             <Route path="/" element={<Navigate to="/services" replace />} />
             <Route
               path="/login"
@@ -249,7 +247,7 @@ export default function App() {
       <ThemeProvider>
         <AuthProvider>
           <BrowserRouter>
-            <React.Suspense fallback={<div className="p-10 text-center">Loading QueueWise…</div>}><AnimatedRoutes /></React.Suspense>
+            <React.Suspense fallback={<div className="p-10 text-center">Loading QueueWiseâ€¦</div>}><AnimatedRoutes /></React.Suspense>
             <Toaster
               position="top-right"
               containerStyle={{ top: 76, right: 16 }}

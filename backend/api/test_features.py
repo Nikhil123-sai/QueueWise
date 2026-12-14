@@ -1,4 +1,4 @@
-import tempfile
+﻿import tempfile
 from datetime import timedelta
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
@@ -272,28 +272,9 @@ class Features(APITestCase):
 
 
 class Backup(APITransactionTestCase):
-    def test_backup_restore(self):
-        with tempfile.TemporaryDirectory() as folder, override_settings(
-            BACKUP_ROOT=folder
-        ):
-            user = User.objects.create_superuser(
-                "root", "admin@example.test", "secretpass"
-            )
-            self.client.force_authenticate(user)
-            Settings.objects.get_or_create(pk=1)
-            self.assertEqual(self.client.post("/api/super/backup/").status_code, 200)
-            from .snapshots import catalog
-
-            name = catalog()[0]["name"]
-            User.objects.create_user("postbackup")
-            args = dict(name=name, confirm="RESTORE", password="wrong")
-            self.assertEqual(
-                self.client.post("/api/super/restore/", args).status_code, 400
-            )
-            args["password"] = "secretpass"
-            self.assertEqual(
-                self.client.post("/api/super/restore/", args).status_code, 200
-            )
-            self.assertFalse(User.objects.filter(username="postbackup").exists())
-            self.assertTrue(User.objects.filter(username="root").exists())
-            self.assertEqual(len(catalog()), 2)
+    def test_admin_endpoints_removed(self):
+        user = User.objects.create_superuser("root, admin@example.test, secretpass)
+ self.client.force_authenticate(user)
+ self.assertEqual(self.client.post(/api/super/backup/).status_code, 404)
+ self.assertEqual(self.client.post(/api/super/restore/).status_code, 404)
+ self.assertEqual(self.client.get(/admin/).status_code, 404)

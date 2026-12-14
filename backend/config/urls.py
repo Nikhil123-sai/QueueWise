@@ -1,10 +1,8 @@
-from django.contrib import admin
-from django.urls import path
+﻿from django.urls import path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from api import views as v
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
     path("api/auth/login/", TokenObtainPairView.as_view()),
     path("api/auth/refresh/", TokenRefreshView.as_view()),
     path("api/services/<int:pk>/availability/", v.services, {"availability": True}),
@@ -27,7 +25,7 @@ for route, view in [
 ]:
     urlpatterns.append(path("api/" + route + "/", view))
 
-from api import citizen as ct, staff as st, adminpanel as ad
+from api import citizen as ct, staff as st
 
 urlpatterns += [
     path("api/desk/", ct.desk),
@@ -38,6 +36,4 @@ urlpatterns += [
     path("api/operations/", st.console),
     path("api/operations/report/", st.report),
     path("api/operations/<str:action>/", st.staff),
-    path("api/super/", ad.overview),
-    path("api/super/<str:action>/", ad.control),
 ]
