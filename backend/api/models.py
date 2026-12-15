@@ -200,3 +200,39 @@ class Activity(m.Model):
     created = m.DateTimeField(auto_now_add=True)
     actor = m.CharField(max_length=150)
     action = m.CharField(max_length=500)
+
+
+class Wallet(m.Model):
+    user = m.OneToOneField(User, on_delete=m.PROTECT)
+    balance = m.DecimalField(
+        max_digits=12, decimal_places=2, default=0
+    )
+
+    class Meta:
+        constraints = [
+            m.CheckConstraint(
+                condition=m.Q(balance__gte=0),
+                name="wallet_nonnegative"
+            )
+        ]
+
+
+class WalletEntry(m.Model):
+    wallet = m.ForeignKey(Wallet, on_delete=m.PROTECT)
+    booking = m.ForeignKey(
+        Booking, null=True, blank=True,
+        on_delete=m.PROTECT
+    )
+    kind = m.CharField(max_length=12)
+    amount = m.DecimalField(
+        max_digits=12, decimal_places=2
+    )
+    created = m.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            m.UniqueConstraint(
+                fields=["booking", "kind"],
+                name="wallet_booking_kind_unique"
+            )
+        ]

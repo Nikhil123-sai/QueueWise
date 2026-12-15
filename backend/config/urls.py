@@ -1,4 +1,4 @@
-﻿from django.urls import path
+from django.urls import path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from api import views as v
 
@@ -37,3 +37,6 @@ urlpatterns += [
     path("api/operations/report/", st.report),
     path("api/operations/<str:action>/", st.staff),
 ]
+
+from api.wallet import wallet_view
+urlpatterns.append(path("api/wallet/", wallet_view))

@@ -506,7 +506,7 @@ export function BookingPage() {
                     <BeatLoader color="#ffffff" size={8} />
                   ) : (
                     <>
-                      <span>Confirm Booking</span>
+                      <span>Pay from wallet and book</span>
                       <FiArrowRight className="w-4 h-4" />
                     </>
                   )}

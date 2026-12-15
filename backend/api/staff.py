@@ -314,6 +314,8 @@ def staff(r, action):
             return R(status=404)
         b.save()
         if action == "reject":
+            from .wallet import refund
+            refund(b)
             op.promote(b.service, b.appointment_date, b.time_slot)
         op.alerts(b)
         if action == "transfer":

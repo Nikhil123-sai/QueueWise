@@ -15,6 +15,7 @@ import {
   rupees,
 } from "./common";
 import toast from "react-hot-toast";
+import Wallet from "./Wallet";
 
 const words = `Main branch|ప్రధాన శాఖ|मुख्य शाखा
 Civil Registration|పౌర నమోదు|नागरिक पंजीकरण
@@ -326,7 +327,7 @@ function Slot({ service, b, t, user, post, go, load }: any) {
             }}
           >
             <Visitor user={user} t={t} />
-            <button>{t("Book")}</button>
+            <button>Pay from wallet and book</button>
           </Form>
         ))}
     </div>
@@ -584,6 +585,7 @@ export default function Desk() {
           </button>
         </div>
       </div>
+      <Wallet />
       <Tabs
         tab={tab}
         choose={go}

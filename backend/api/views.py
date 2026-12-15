@@ -343,6 +343,8 @@ def cancel(r, pk):
         return R({"detail": "Cannot cancel this booking."}, 400)
     b.status = "cancelled"
     b.save()
+    from .wallet import refund
+    refund(b)
     op.promote(b.service, b.appointment_date, b.time_slot)
     op.alerts(b)
     return R(Ticket(b).data)

@@ -1,6 +1,7 @@
 """Shared capacity, scheduling and counter rules for all booking entry points."""
 
 from collections import Counter as Counts
+from django.db import transaction
 from datetime import datetime, timedelta
 from django.utils import timezone as tz
 from django.db.models import Q
@@ -154,7 +155,10 @@ def reserve(x, d, t):
     return occupied(x, d)[t] < x.capacity_per_slot
 
 
+@transaction.atomic
 def place(u, x, d, t, name, phone, notes="", walkin=None):
+    from .wallet import debit, WalletEntry
+    wallet = debit(u, x.fee) if not walkin else None
     b = Booking.objects.create(
         user=u,
         service=x,
@@ -171,6 +175,11 @@ def place(u, x, d, t, name, phone, notes="", walkin=None):
         walkin=bool(walkin),
         status="checked_in" if walkin else "booked",
     )
+    if wallet is not None:
+        WalletEntry.objects.create(
+            wallet=wallet, booking=b,
+            kind="payment", amount=-x.fee
+        )
     if not walkin:
         notify(u, f"{b.token_number} • {x.name} on {d}, {t} • {b.approval}.")
         notify_staff(b)
