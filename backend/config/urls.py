@@ -1,8 +1,10 @@
 from django.urls import path
+from django.contrib import admin
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from api import views as v
 
 urlpatterns = [
+    path("admin/", admin.site.urls),
     path("api/auth/login/", TokenObtainPairView.as_view()),
     path("api/auth/refresh/", TokenRefreshView.as_view()),
     path("api/services/<int:pk>/availability/", v.services, {"availability": True}),
@@ -40,3 +42,6 @@ urlpatterns += [
 
 from api.wallet import wallet_view
 urlpatterns.append(path("api/wallet/", wallet_view))
+
+from api import enhancements as enh
+urlpatterns += [path('api/calendar/<int:pk>/', enh.calendar), path('api/support/', enh.support)]

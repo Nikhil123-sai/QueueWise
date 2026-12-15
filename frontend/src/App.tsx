@@ -1,4 +1,5 @@
-﻿import React from 'react';
+import React from 'react';
+import Notifications from "./workspace/Notifications";
 const Desk=React.lazy(()=>import('./workspace/Desk'));
 const Operations=React.lazy(()=>import('./workspace/Operations'));
 import {
@@ -91,6 +92,7 @@ function AnimatedRoutes() {
       <main className="flex-1 relative z-10">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
+            <Route path="/notifications" element={<ProtectedRoute><Notifications/></ProtectedRoute>}/>
             <Route path="/desk" element={<ProtectedRoute><Desk/></ProtectedRoute>}/>
             <Route path="/operations" element={<ProtectedRoute requireStaff><Operations/></ProtectedRoute>}/>
             <Route path="/" element={<Navigate to="/services" replace />} />

@@ -280,7 +280,7 @@ function Bell() {
             return <article key={n.id} className={`qw-notice-item ${n.read ? "" : "unread"}`}><span className={`qw-notice-icon ${kind}`}><Icon size={19}/></span><div className="qw-notice-copy"><strong>{title}</strong><p>{message}</p><time dateTime={n.created}>{stamp(n.created)}</time></div>{!n.read && <span className="qw-notice-dot" aria-label="Unread"/>}</article>;
           })}
         </div>
-        <Link className="qw-notice-footer" onClick={() => setExpanded(false)} to={user?.is_staff_member ? "/operations" : "/desk?view=inbox"}>{user?.is_staff_member ? "Open booking requests" : "View my notifications"}<FiArrowRight/></Link>
+        <Link className="qw-notice-footer" onClick={() => setExpanded(false)} to="/notifications">View my notifications<FiArrowRight/></Link>
       </section>}
     </div>
   );

@@ -1,3 +1,4 @@
+import PendingDrafts from "../../workspace/PendingDrafts";
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -88,6 +89,7 @@ export function MyBookingsPage() {
         </Link>
       </div>
 
+      <PendingDrafts/>
       {/* Filters & Search */}
       <div className="qw-glass-panel rounded-3xl p-4 mb-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

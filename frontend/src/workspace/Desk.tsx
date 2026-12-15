@@ -16,6 +16,7 @@ import {
 } from "./common";
 import toast from "react-hot-toast";
 import Wallet from "./Wallet";
+import Support from "./Support";
 
 const words = `Main branch|ప్రధాన శాఖ|मुख्य शाखा
 Civil Registration|పౌర నమోదు|नागरिक पंजीकरण
@@ -586,6 +587,7 @@ export default function Desk() {
         </div>
       </div>
       <Wallet />
+      <Support />
       <Tabs
         tab={tab}
         choose={go}

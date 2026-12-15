@@ -236,3 +236,14 @@ class WalletEntry(m.Model):
                 name="wallet_booking_kind_unique"
             )
         ]
+
+
+class AppointmentBlock(m.Model):
+    service = m.ForeignKey(Service, on_delete=m.CASCADE)
+    day = m.DateField()
+    time_slot = m.CharField(max_length=10, choices=[(x, x) for x in TIME_SLOTS])
+    reason = m.CharField(max_length=150, blank=True)
+    class Meta:
+        unique_together = ("service", "day", "time_slot")
+    def __str__(self):
+        return f"{self.service} / {self.day} / {self.time_slot}"

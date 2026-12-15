@@ -18,6 +18,7 @@ from .models import (
     Wait,
     Hours,
     Holiday,
+    AppointmentBlock,
 )
 from .catalog import TIME_SLOTS
 
@@ -83,6 +84,12 @@ def available_services():
     )
 
 
+def slot_start(d, t):
+    return tz.make_aware(datetime.combine(d, datetime.strptime(t, "%I:%M %p").time()))
+
+def expired(d, t):
+    return slot_start(d, t) <= tz.now()
+
 def schedule(x, d):
     if d < tz.localdate() or not available_services().filter(pk=x.id).exists():
         return []
@@ -91,13 +98,13 @@ def schedule(x, d):
         return []
     h = Hours.objects.filter(**key, weekday=d.weekday()).first()
     if not h:
-        return TIME_SLOTS
+        return [t for t in TIME_SLOTS if not expired(d, t)]
     if h.closed:
         return []
     return [
         t
         for t in TIME_SLOTS
-        if h.start <= datetime.strptime(t, "%I:%M %p").time() < h.end
+        if h.start <= datetime.strptime(t, "%I:%M %p").time() < h.end and not expired(d, t)
     ]
 
 
@@ -157,6 +164,8 @@ def reserve(x, d, t):
 
 @transaction.atomic
 def place(u, x, d, t, name, phone, notes="", walkin=None):
+    if not walkin:
+        check(not expired(d, t), "This time slot has expired.")
     from .wallet import debit, WalletEntry
     wallet = debit(u, x.fee) if not walkin else None
     b = Booking.objects.create(

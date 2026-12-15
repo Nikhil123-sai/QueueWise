@@ -124,7 +124,6 @@ export function Navbar() {
           </nav>
         )}
 
-        <Alerts/>
         {/* Desktop Right Actions */}
         <div className="hidden xl:flex items-center gap-3 shrink-0">
           <button
@@ -280,6 +279,7 @@ export function Navbar() {
             {mobileOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
           </button>
         </div>
+        <Alerts/>
       </div>
 
       {/* Mobile Menu Drawer */}

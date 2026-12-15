@@ -1,0 +1,4 @@
+import {useState} from "react";
+import {Link} from "react-router-dom";
+import {useAuth} from "../context/AuthContext";
+export default function PendingDrafts(){const {user}=useAuth();const [version,refresh]=useState(0);void version;const prefix=`qw-draft-${user?.id}-`;const keys=Object.keys(localStorage).filter(k=>k.startsWith(prefix));return <section className="qw-glass-panel p-4 mb-6"><h2>Pending appointments</h2>{!keys.length&&<p>No unfinished appointments.</p>}{keys.map(k=>{let d;try{d=JSON.parse(localStorage.getItem(k)||"null")}catch{return null}if(!d)return null;return <div key={k} className="p-3"><strong>{d.name}</strong> · {d.date} {d.slot}<div><Link to={`/services/${d.id}/book?date=${encodeURIComponent(d.date)}&slot=${encodeURIComponent(d.slot)}`}>Continue booking</Link> <button onClick={()=>{localStorage.removeItem(k);refresh(v=>v+1)}}>Delete draft</button></div></div>})}</section>}

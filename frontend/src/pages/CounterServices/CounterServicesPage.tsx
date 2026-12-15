@@ -1,12 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import toast from 'react-hot-toast';
-import { FiEdit2, FiPlus, FiTrash2 } from 'react-icons/fi';
 import { apiFetch, ApiError, unwrapResults } from '../../api';
 import { ErrorRecovery } from '../../components/ErrorRecovery/ErrorRecovery';
 import { StaffLayout } from '../../components/Layout/StaffLayout';
 import { TableSkeleton } from '../../components/Loader/Loader';
-import { ConfirmModal } from '../../components/Modal/ConfirmModal';
 import { PaginatedResponse, ServiceItem } from '../../types';
 import { formatDuration, formatINR, normalizeService } from '../../utils/format';
 
@@ -14,8 +10,6 @@ export function CounterServicesPage() {
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [withdrawTarget, setWithdrawTarget] = useState<ServiceItem | null>(null);
-  const [withdrawing, setWithdrawing] = useState(false);
 
   const loadServices = useCallback(async () => {
     setLoading(true);
@@ -38,22 +32,6 @@ export function CounterServicesPage() {
     loadServices();
   }, [loadServices]);
 
-  const handleWithdraw = async () => {
-    if (!withdrawTarget) return;
-    setWithdrawing(true);
-    try {
-      await apiFetch(`/api/counter/services/${withdrawTarget.id}/`, {
-        method: 'DELETE',
-      });
-      setServices((prev) => prev.filter((s) => s.id !== withdrawTarget.id));
-      toast.success(`Withdrew "${withdrawTarget.name}"`);
-      setWithdrawTarget(null);
-    } catch (err) {
-      toast.error(err instanceof ApiError ? err.detail : 'Unable to withdraw service.');
-    } finally {
-      setWithdrawing(false);
-    }
-  };
 
   return (
     <StaffLayout>
@@ -64,16 +42,9 @@ export function CounterServicesPage() {
               My Counter Services
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Add, update, or withdraw services managed by your counter.
+              View services assigned to your counter. Contact an administrator for changes.
             </p>
           </div>
-          <Link
-            to="/counter/services/new"
-            className="qw-glass-btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap self-start sm:self-auto"
-          >
-            <FiPlus className="w-4 h-4" />
-            <span>Add Service</span>
-          </Link>
         </div>
 
         {error ? (
@@ -86,15 +57,8 @@ export function CounterServicesPage() {
               No services registered under your counter
             </h2>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-              Create your first service to open appointment slots for citizens.
+              Ask an administrator to assign a service to your counter.
             </p>
-            <Link
-              to="/counter/services/new"
-              className="qw-glass-btn-primary mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium"
-            >
-              <FiPlus className="w-4 h-4" />
-              <span>Add Service</span>
-            </Link>
           </div>
         ) : (
           <div className="qw-glass-panel rounded-3xl overflow-hidden">
@@ -107,7 +71,6 @@ export function CounterServicesPage() {
                     <th className="py-3.5 px-4 text-right">Fee</th>
                     <th className="py-3.5 px-4 text-right">Duration</th>
                     <th className="py-3.5 px-4 text-right">Capacity</th>
-                    <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/60 dark:divide-white/10 text-sm">
@@ -139,25 +102,6 @@ export function CounterServicesPage() {
                       <td className="py-3.5 px-4 text-right font-mono text-slate-700 dark:text-slate-200 tabular-nums">
                         {svc.capacity_per_slot}
                       </td>
-                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-2">
-                          <Link
-                            to={`/counter/services/${svc.id}/edit`}
-                            className="qw-glass-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium"
-                          >
-                            <FiEdit2 className="w-3.5 h-3.5" />
-                            <span>Edit</span>
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => setWithdrawTarget(svc)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/15 dark:bg-red-500/20 border border-red-400/40 hover:bg-red-500/25 text-xs font-medium text-red-700 dark:text-red-200 transition-colors"
-                          >
-                            <FiTrash2 className="w-3.5 h-3.5" />
-                            <span>Withdraw</span>
-                          </button>
-                        </div>
-                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -166,17 +110,6 @@ export function CounterServicesPage() {
           </div>
         )}
       </div>
-
-      <ConfirmModal
-        open={Boolean(withdrawTarget)}
-        title={`Withdraw "${withdrawTarget?.name || ''}"?`}
-        description="Withdrawing removes this service from the public booking catalog. Existing historical bookings remain intact."
-        confirmLabel="Withdraw Service"
-        cancelLabel="Keep Service"
-        loading={withdrawing}
-        onConfirm={handleWithdraw}
-        onCancel={() => !withdrawing && setWithdrawTarget(null)}
-      />
     </StaffLayout>
   );
 }

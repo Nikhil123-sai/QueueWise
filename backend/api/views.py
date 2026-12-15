@@ -191,6 +191,7 @@ def services(r, pk=None, availability=False):
                     remaining_seats=left,
                     is_available=left > 0,
                     closed=t not in opened,
+                    expired=op.expired(d, t),
                 )
             )
         return R(rows)
@@ -231,6 +232,8 @@ def services(r, pk=None, availability=False):
 @api_view(["GET", "POST", "PUT", "PATCH", "DELETE"])
 @permission_classes([Staff])
 def manage(r, pk=None):
+    if r.method != "GET":
+        return R({"detail": "Only administrators can manage services."}, status=403)
     c = r.user.counter
     q = Service.objects.filter(department=c.department, branch=c.branch, is_active=True)
     if not pk and r.method == "GET":

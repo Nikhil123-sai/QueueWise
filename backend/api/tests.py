@@ -1,9 +1,11 @@
+from freezegun import freeze_time
 from django.core.management import call_command
 from django.utils import timezone
 from rest_framework.test import APITestCase
 from .models import Service
 
 
+@freeze_time("2026-12-14 02:30:00")
 class Flow(APITestCase):
     @classmethod
     def setUpTestData(cls):
@@ -108,11 +110,9 @@ class Flow(APITestCase):
         data = dict(
             name="Example", description="Example appointment", category="Certificates"
         )
-        x = self.client.post(url, data, format="json")
-        self.assertEqual(x.status_code, 201)
-        item = url + str(x.json()["id"]) + "/"
-        self.assertEqual(self.client.put(item, data, format="json").status_code, 200)
-        self.assertEqual(
-            self.client.patch(item, {"fee": "15.00"}, format="json").status_code, 200
-        )
-        self.assertEqual(self.client.delete(item).status_code, 204)
+        self.assertEqual(self.client.post(url, data, format="json").status_code, 403)
+        item = url + "1/"
+        self.assertEqual(self.client.put(item, data, format="json").status_code, 403)
+        self.assertEqual(self.client.patch(item, {"fee": "15.00"}, format="json").status_code, 403)
+        self.assertEqual(self.client.delete(item).status_code, 403)
+

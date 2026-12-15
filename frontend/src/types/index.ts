@@ -60,6 +60,7 @@ export interface PaginatedResponse<T> {
 }
 
 export interface AvailabilitySlot {
+  expired?: boolean;
   time_slot: string;
   remaining_seats: number;
   capacity: number;

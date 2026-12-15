@@ -32,7 +32,6 @@ export function StaffSidebar() {
     { label: 'Overview', to: '/counter', end: true, icon: FiBarChart2 },
     { label: 'Live Queue', to: '/counter/queue', end: false, icon: FiList },
     { label: 'My Services', to: '/counter/services', end: true, icon: FiLayers },
-    { label: 'Add Service', to: '/counter/services/new', end: true, icon: FiPlusSquare },
     { label: 'Profile', to: '/profile', end: true, icon: FiUser },
   ];
 

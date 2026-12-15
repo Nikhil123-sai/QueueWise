@@ -50,6 +50,7 @@ export function BookingPage() {
   const [slots, setSlots] = useState<AvailabilitySlot[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
 
+  const draftKey = `qw-draft-${user?.id}-${id}`;
   const [visitorName, setVisitorName] = useState(user?.username || '');
   const [visitorPhone, setVisitorPhone] = useState('');
   const [notes, setNotes] = useState('');
@@ -59,6 +60,7 @@ export function BookingPage() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
 
+  useEffect(()=>{if(user && id && !confirmedBooking) localStorage.setItem(draftKey,JSON.stringify({id,date:selectedDate,slot:selectedSlot,name:service?.name||"Appointment"}));},[user,id,confirmedBooking,draftKey,selectedDate,selectedSlot,service]);
   const loadService = useCallback(async () => {
     if (!id) return;
     setLoadingService(true);
@@ -101,6 +103,8 @@ export function BookingPage() {
   useEffect(() => {
     if (choosingSlot && service) {
       loadAvailability(selectedDate);
+      const timer = window.setInterval(() => loadAvailability(selectedDate), 30000);
+      return () => window.clearInterval(timer);
     }
   }, [choosingSlot, service, selectedDate, loadAvailability]);
 
@@ -154,6 +158,7 @@ export function BookingPage() {
           notes: notes.trim(),
         },
       });
+      localStorage.removeItem(draftKey);
       setConfirmedBooking(booking);
       toast.success(`Booking received • Token ${booking.token_number}`);
     } catch (err) {
@@ -296,6 +301,7 @@ export function BookingPage() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onClick={async()=>{try{const blob=await apiFetch<Blob>(`/api/calendar/${confirmedBooking.id}/`,{binary:true});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="queuewise.ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch{toast.error("Calendar download failed");}}}>Add to device calendar</button>
             <Link
               to={`/bookings/${confirmedBooking.id}`}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl qw-glass-btn-primary text-sm font-medium"

@@ -1,4 +1,5 @@
-﻿from datetime import timedelta
+﻿from freezegun import freeze_time
+from datetime import timedelta
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
@@ -14,11 +15,14 @@ from .models import (
     Document,
     Activity,
     Notice,
+    Holiday,
+    Hours,
 )
 
 from .catalog import TIME_SLOTS
 
 
+@freeze_time("2026-12-14 02:30:00")
 class Features(APITestCase):
 
     @classmethod
@@ -372,14 +376,14 @@ class Features(APITestCase):
 
         newbie = User.objects.get(username="Newbie")
 
-        # Unapproved staff must not access operations.
+        # Unapproved staff cannot access operations.
         self.read(newbie, "operations", 403)
 
-        # Removed admin endpoints must return 404.
+        # Legacy Super Admin API remains removed.
         self.read(self.a, "super", 404)
         self.read(self.admin, "super", 404)
 
-        # Citizens can still submit complaints.
+        # Citizens can submit complaints.
         self.post(
             self.m,
             "desk/complaint",
@@ -599,6 +603,8 @@ class Features(APITestCase):
 class Backup(APITransactionTestCase):
 
     def test_admin_endpoints_removed(self):
+
+        # Create administrator account.
         user = User.objects.create_superuser(
             "root",
             "admin@example.test",
@@ -623,14 +629,84 @@ class Backup(APITransactionTestCase):
             404,
         )
 
-        # Removed Django Admin panel.
-        self.assertEqual(
-            self.client.get("/admin/").status_code,
-            404,
-        )
-
-        # Removed Super Admin API.
+        # Removed legacy Super Admin API.
         self.assertEqual(
             self.client.get("/api/super/").status_code,
             404,
         )
+
+        # Clear previous authentication.
+        self.client.force_authenticate(user=None)
+        self.client.logout()
+
+        # Unauthenticated users redirect to admin login.
+        response = self.client.get("/admin/")
+
+        self.assertEqual(
+            response.status_code,
+            302,
+        )
+
+        self.assertIn(
+            "/admin/login/",
+            response["Location"],
+        )
+
+        # Create normal citizen account.
+        citizen = User.objects.create_user(
+            username="TestCitizen",
+            password="testing123",
+        )
+
+        self.client.force_login(citizen)
+
+        # Citizen cannot access Admin Panel.
+        response = self.client.get("/admin/")
+
+        self.assertEqual(
+            response.status_code,
+            302,
+        )
+
+        self.assertIn(
+            "/admin/login/",
+            response["Location"],
+        )
+
+        self.client.logout()
+
+        # Create non-superuser staff account.
+        staff = User.objects.create_user(
+            username="TestStaff",
+            password="testing123",
+            is_staff=True,
+        )
+
+        self.client.force_login(staff)
+
+        # Staff cannot access Admin Panel.
+        response = self.client.get("/admin/")
+
+        self.assertEqual(
+            response.status_code,
+            302,
+        )
+
+        self.assertIn(
+            "/admin/login/",
+            response["Location"],
+        )
+
+        self.client.logout()
+
+        # Administrator can access Admin Panel.
+        self.client.force_login(user)
+
+        response = self.client.get("/admin/")
+
+        self.assertEqual(
+            response.status_code,
+            200,
+        )
+
+        self.client.logout()

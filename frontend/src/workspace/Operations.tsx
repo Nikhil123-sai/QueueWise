@@ -333,7 +333,6 @@ export default function Operations() {
         values={[
           "Queue & approvals",
           "Scan & walk-ins",
-          "Schedule",
           "Reports & attendance",
         ]}
       />
@@ -463,84 +462,6 @@ export default function Operations() {
         </div>
       )}
       {tab === 2 && (
-        <>
-          <Panel title="Weekly working hours">
-            <p className="sub">
-              Applies to new bookings for this department at {d.branch}. Choose
-              hours within the eight daily slot times. Existing bookings remain
-              in the queue.
-            </p>
-            {days.map((day, i) => {
-              const h = d.hours.find((x: any) => x.weekday === i);
-              return (
-                <div className="row" key={i}>
-                  <Form
-                    submit={async (v: any) => {
-                      await post("hours", {
-                        ...v,
-                        weekday: i,
-                        closed: !!v.closed,
-                      });
-                    }}
-                  >
-                    <strong style={{ width: 100 }}>{day}</strong>
-                    <input
-                      type="time"
-                      required
-                      name="start"
-                      aria-label={day + " opening"}
-                      defaultValue={h?.start.slice(0, 5) || "09:00"}
-                    />
-                    <input
-                      required
-                      name="end"
-                      aria-label={day + " closing"}
-                      type="time"
-                      defaultValue={h?.end.slice(0, 5) || "18:00"}
-                    />
-                    <label>
-                      <span>
-                        <input
-                          type="checkbox"
-                          name="closed"
-                          defaultChecked={!!h?.closed}
-                        />{" "}
-                        Closed
-                      </span>
-                    </label>
-                    <button className="alt">Save hours</button>
-                  </Form>
-                </div>
-              );
-            })}
-          </Panel>
-          <Panel title="Holidays">
-            <Form submit={(v: any) => post("holiday", v)}>
-              <input
-                required
-                type="date"
-                aria-label="Holiday date"
-                min={today()}
-                name="day"
-              />
-              <input required name="reason" placeholder="Holiday name" />
-              <button>Add holiday</button>
-            </Form>
-            {d.holidays.map((x: any) => (
-              <div className="spread row" key={x.id}>
-                {x.day} · {x.reason}
-                <button
-                  className="alt"
-                  onClick={() => post("reopen", { id: x.id })}
-                >
-                  Remove
-                </button>
-              </div>
-            ))}
-          </Panel>
-        </>
-      )}
-      {tab === 3 && (
         <>
           <div className="spread">
             <Range {...{ day, span, onDay, onSpan }} />

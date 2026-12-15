@@ -60,13 +60,16 @@ export function SlotGrid({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {slots.map((slot, idx) => {
           const status = normalizeSlotStatus(slot.remaining_seats, slot.capacity);
-          const isFull = !slot.is_available || status === 'full';
+          const isFull = !!slot.expired || !slot.is_available || status === 'full';
           const isSelected = selectedSlot === slot.time_slot && !isFull;
 
           let cardStyles = '';
           let statusLabel = '';
 
-          if (isSelected) {
+          if (slot.expired) {
+            cardStyles = "bg-red-100 border-red-400 text-red-700 cursor-not-allowed";
+            statusLabel = "Expired";
+          } else if (isSelected) {
             cardStyles =
               'qw-glass-btn-primary ring-2 ring-indigo-400/50 dark:ring-white/40';
             statusLabel = `${slot.remaining_seats} seats left`;
